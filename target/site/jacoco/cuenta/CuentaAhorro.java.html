@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="es"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>CuentaAhorro.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">ut3-pruebas</a> &gt; <a href="index.source.html" class="el_package">cuenta</a> &gt; <span class="el_source">CuentaAhorro.java</span></div><h1>CuentaAhorro.java</h1><pre class="source lang-java linenums">package cuenta;
+
+/**
+ * Una cuenta de ahorro muy sencilla.
+ *
+ * Es el ejemplo con el que repasamos POO y escribimos las primeras pruebas:
+ * tiene estado (el saldo), reglas claras y ningún adorno.
+ */
+public class CuentaAhorro {
+
+    private final String titular;
+    private double saldo;
+
+<span class="fc" id="L14">    public CuentaAhorro(String titular, double saldoInicial) {</span>
+<span class="pc bpc" id="L15" title="1 of 2 branches missed.">        if (saldoInicial &lt; 0) {</span>
+<span class="nc" id="L16">            throw new IllegalArgumentException(&quot;El saldo inicial no puede ser negativo&quot;);</span>
+        }
+<span class="fc" id="L18">        this.titular = titular;</span>
+<span class="fc" id="L19">        this.saldo = saldoInicial;</span>
+<span class="fc" id="L20">    }</span>
+
+    public String getTitular() {
+<span class="nc" id="L23">        return titular;</span>
+    }
+
+    public double getSaldo() {
+<span class="fc" id="L27">        return saldo;</span>
+    }
+
+    /**
+     * Ingresa dinero en la cuenta.
+     *
+     * @param importe cantidad a ingresar, mayor que cero
+     */
+    public void ingresar(double importe) {
+<span class="fc bfc" id="L36" title="All 2 branches covered.">        if (importe &lt;= 0) {</span>
+<span class="fc" id="L37">            throw new IllegalArgumentException(&quot;El importe debe ser mayor que cero&quot;);</span>
+        }
+<span class="fc" id="L39">        saldo = saldo + importe;</span>
+<span class="fc" id="L40">    }</span>
+
+    /**
+     * Saca dinero de la cuenta, si hay saldo suficiente.
+     *
+     * @param importe cantidad a retirar, mayor que cero
+     * @return true si se ha podido retirar; false si no había saldo suficiente
+     */
+    public boolean retirar(double importe) {
+<span class="fc bfc" id="L49" title="All 2 branches covered.">        if (importe &lt;= 0) {</span>
+<span class="fc" id="L50">            throw new IllegalArgumentException(&quot;El importe debe ser mayor que cero&quot;);</span>
+        }
+<span class="pc bpc" id="L52" title="1 of 2 branches missed.">        if (importe &gt; saldo) {</span>
+<span class="fc" id="L53">            return false;</span>
+        }
+<span class="nc" id="L55">        saldo = saldo - importe;</span>
+<span class="nc" id="L56">        return true;</span>
+    }
+
+    @Override
+    public String toString() {
+<span class="nc" id="L61">        return titular + &quot;: &quot; + saldo + &quot; euros&quot;;</span>
+    }
+
+    public static void main(String[] args) {
+<span class="nc" id="L65">        System.out.println(&quot;=== Ejecución de la calse ppal ===&quot;);</span>
+<span class="nc" id="L66">        CuentaAhorro ca = new CuentaAhorro(&quot;Alex&quot;, 1000);</span>
+<span class="nc" id="L67">    }</span>
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.15.202606040825</span></div></body></html>
