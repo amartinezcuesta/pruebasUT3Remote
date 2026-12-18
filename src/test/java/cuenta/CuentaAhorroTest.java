@@ -28,7 +28,7 @@ class CuentaAhorroTest {
     @Test
     void noPuedoRetirarMasDineroQueDisponible() {
         CuentaAhorro cuenta = new CuentaAhorro("Lucía", 100);   // Preparar
-        assertFalse(cuenta.retirar(100.1));
+        assertFalse(cuenta.retirar(100.1));// testing
     }
 
     @Test
