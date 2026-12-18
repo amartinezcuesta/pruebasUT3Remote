@@ -18,4 +18,15 @@ class ClaseDirigidaTest {
         assertTrue(inscrito);                                        // Comprobar
         assertEquals(1, spinning.plazasLibres());
     }
+
+    @Test
+    @DisplayName("Un socio se registra bien")
+    void socioSeRegistra() {
+        ClaseDirigida spinning = new ClaseDirigida("Spinning", 2);   // Preparar
+        Socio lucia = new Socio("S-001", "Lucía", true);
+
+        boolean inscrito = spinning.inscribir(lucia);                // Actuar
+
+        assertTrue(inscrito);                                        // Comprobar
+    }
 }
