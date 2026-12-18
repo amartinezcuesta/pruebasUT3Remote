@@ -22,11 +22,11 @@ class ClaseDirigidaTest {
     @Test
     @DisplayName("Un socio se registra bien")
     void socioSeRegistra() {
-        ClaseDirigida spinning = new ClaseDirigida("Spinning", 2);   // Preparar
+        ClaseDirigida spinning = new ClaseDirigida("Spinning", 2);
         Socio lucia = new Socio("S-001", "Lucía", true);
 
-        boolean inscrito = spinning.inscribir(lucia);                // Actuar
+        boolean inscrito = spinning.inscribir(lucia);
 
-        assertTrue(inscrito);                                        // Comprobar
+        assertTrue(inscrito);
     }
 }
