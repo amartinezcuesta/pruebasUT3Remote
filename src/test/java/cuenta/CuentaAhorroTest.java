@@ -9,8 +9,8 @@ class CuentaAhorroTest {
     @Test
     void alIngresarElSaldoAumenta() {
         CuentaAhorro cuenta = new CuentaAhorro("Lucía", 100);   // Preparar
-        cuenta.ingresar(50);                                    // Actuar
-        assertEquals(150, cuenta.getSaldo());                   // Comprobar
+        cuenta.ingresar(30);                                    // Actuar
+        assertEquals(130, cuenta.getSaldo());                   // Comprobar
     }
 
     @Test
